@@ -1,23 +1,22 @@
-
 import numpy as np
 
-# Tata Sierra.ev - Vehicle Parameters
+# Tesla Model Y Premium RWD
 
-m = 2130              # Vehicle mass (kg)
-Cd = 0.30             # Assumed drag coefficient
-A = 2.70              # Estimated frontal area (m^2)
-Crr = 0.010           # Assumed rolling resistance coefficient
-wheel_radius = 0.37105  # Nominal wheel radius (m)
-
-# Environmental parameters
-rho = 1.225           # Air density (kg/m^3)
-g = 9.81              # Gravity (m/s^2)
+m = 1928
+Cd = 0.22
+A = 2.62
+Crr = 0.010
+wheel_radius = 0.35605
+rho = 1.225
+g = 9.81
 
 # Simulation parameters
-max_speed = 160       # km/h (assumed simulation limit)
-road_grade = 2        # Road gradient (%)
-acceleration = 0.1    # m/s^2
 
-# Convert road gradient to angle
-road_grade = 2
-theta = np.degrees(np.arctan(road_grade / 100))
+max_speed = 201
+road_grade = 0
+acceleration = 0.1
+
+
+theta = np.degrees(
+    np.arctan(road_grade / 100)
+)
