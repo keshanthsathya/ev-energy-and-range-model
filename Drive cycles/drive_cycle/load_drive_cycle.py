@@ -3,8 +3,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-# Locate UDDS data file
-file_path = Path(__file__).parent / "data" / "udds.txt"
+# Locate MIDC data file
+file_path = Path(__file__).parent / "data" / "midc.txt"
 
 # Read EPA driving cycle data
 df = pd.read_csv(
@@ -24,7 +24,7 @@ df["acceleration"] = np.gradient(
     df["time_s"]
 )
 
-print("\nUDDS Driving Cycle Data:")
+print("\nMIDC Driving Cycle Data:")
 print(df.head(10))
 
 # -------------------------------
@@ -37,12 +37,12 @@ plt.plot(
     df["time_s"],
     df["speed_kmh"],
     linewidth=1.2,
-    label="UDDS Speed"
+    label="MIDC Speed"
 )
 
 plt.xlabel("Time (seconds)")
 plt.ylabel("Vehicle Speed (km/h)")
-plt.title("EPA UDDS - Speed vs Time")
+plt.title("MIDC - Speed vs Time")
 
 plt.grid(True)
 plt.legend()
@@ -59,12 +59,12 @@ plt.plot(
     df["time_s"],
     df["acceleration"],
     linewidth=1.2,
-    label="UDDS Acceleration"
+    label="MIDC Acceleration"
 )
 
 plt.xlabel("Time (seconds)")
 plt.ylabel("Acceleration (m/s²)")
-plt.title("EPA UDDS - Acceleration vs Time")
+plt.title("MIDC - Acceleration vs Time")
 
 plt.grid(True)
 plt.legend()

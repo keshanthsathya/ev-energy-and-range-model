@@ -1,9 +1,10 @@
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from vehicle_parameters import m, Cd, A, Crr, rho, g, theta
+from vehicle_parameters import m, Cd, A, Crr, rho, theta
 
 from road_load.rolling_resistance import rolling_resistance
 from road_load.aerodynamic_drag import aerodynamic_drag
@@ -12,33 +13,26 @@ from road_load.inertial_force import inertial_force
 
 
 project_folder = Path(__file__).parent
-file_path = project_folder / "drive_cycle" / "data" / "udds.txt"
+file_path = project_folder / "drive_cycle" / "data" / "midc.txt"
 
-df = pd.read_csv(
-    file_path,
-    sep="\t",
-    skiprows=2,
-    header=None,
-    names=["time_s", "speed_mph"],
-)
+df = pd.read_csv(file_path, sep="\t")
 
 time = df["time_s"].to_numpy(dtype=float)
-speed_mph = df["speed_mph"].to_numpy(dtype=float)
-
-speed_ms = speed_mph * 0.44704
-speed_kmph = speed_mph * 1.609344
+speed_kmph = df["speed_kmph"].to_numpy(dtype=float)
 
 if len(time) < 2:
     raise ValueError("The drive cycle must contain at least two rows.")
 
-if not np.all(np.isfinite(time)) or not np.all(np.isfinite(speed_ms)):
+if not np.all(np.isfinite(time)) or not np.all(np.isfinite(speed_kmph)):
     raise ValueError("The drive-cycle data contains missing or invalid values.")
 
 if np.any(np.diff(time) <= 0):
     raise ValueError("Time values must be in strictly increasing order.")
 
-if np.any(speed_ms < 0):
+if np.any(speed_kmph < 0):
     raise ValueError("The drive cycle contains negative speed values.")
+
+speed_ms = speed_kmph / 3.6
 
 acceleration = np.gradient(speed_ms, time)
 
@@ -75,9 +69,6 @@ braking_energy_kwh = np.concatenate(
     ([0.0], np.cumsum(braking_energy_intervals))
 ) / 3_600_000
 
-total_traction_energy = traction_energy_kwh[-1]
-total_braking_energy = braking_energy_kwh[-1]
-
 distance_m = np.sum(
     ((speed_ms[:-1] + speed_ms[1:]) / 2) * dt
 )
@@ -85,12 +76,12 @@ distance_m = np.sum(
 distance_km = distance_m / 1000
 duration_s = time[-1] - time[0]
 
-print("\n----- UDDS DRIVE-CYCLE RESULTS -----")
+print("\n----- MIDC DRIVE-CYCLE RESULTS -----")
 print(f"Cycle duration: {duration_s:.0f} s")
 print(f"Distance travelled: {distance_km:.2f} km")
 print(f"Maximum speed: {np.max(speed_kmph):.2f} km/h")
-print(f"Traction energy at wheels: {total_traction_energy:.3f} kWh")
-print(f"Braking energy at wheels: {total_braking_energy:.3f} kWh")
+print(f"Traction energy at wheels: {traction_energy_kwh[-1]:.3f} kWh")
+print(f"Braking energy at wheels: {braking_energy_kwh[-1]:.3f} kWh")
 
 plt.figure(figsize=(13, 6))
 
@@ -102,21 +93,16 @@ plt.plot(time, F_total, label="Total wheel force", linewidth=2)
 
 plt.xlabel("Time (s)")
 plt.ylabel("Force (N)")
-plt.title("Tesla Model Y - Dynamic Road-Load Forces (UDDS)")
+plt.title("Vehicle Road-Load Forces - MIDC")
 plt.grid(True)
 plt.legend()
 plt.tight_layout()
 
-fig, axes = plt.subplots(
-    3,
-    1,
-    figsize=(12, 10),
-    sharex=True,
-)
+fig, axes = plt.subplots(3, 1, figsize=(12, 10), sharex=True)
 
 axes[0].plot(time, speed_kmph, color="blue")
 axes[0].set_ylabel("Speed (km/h)")
-axes[0].set_title("UDDS Drive-Cycle Simulation")
+axes[0].set_title("MIDC-Based Drive-Cycle Simulation")
 axes[0].grid(True)
 
 axes[1].plot(time, P_wheel_kw, color="darkorange")
