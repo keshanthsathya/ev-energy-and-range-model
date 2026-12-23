@@ -75,11 +75,23 @@ Battery power includes the traction efficiency, auxiliary load and recovered reg
 - Flat road, no wind and fixed vehicle parameters.
 - Regenerative power is limited at the battery input; friction braking handles the remainder.
 - The estimated range assumes the cycle repeats at the same average consumption.
-### HWFET and WLTP range comparison
+### HWFET and WLTP Range Comparison
 
-The simulated range uses the HWFET cycle and assumed vehicle parameters. Tesla's 500 km WLTP-rated range is included as a reference, but the results are not directly equivalent: the driving cycles, test conditions and model assumptions differ. The gap cannot be attributed to the driving cycle alone, and the comparison does not validate the model's accuracy.
+| Parameter | Result |
+|---|---:|
+| HWFET energy consumption | 136.22 Wh/km |
+| Estimated usable battery capacity | 60 kWh |
+| HWFET estimated range | 440.47 km |
+| Manufacturer's WLTP range | 500 km |
+| Difference | 59.53 km lower (11.91%) |
 
-Using a WLTP speed trace could provide a closer comparison, but a speed trace alone would not reproduce the full WLTP test procedure.
+The estimated range is **11.91% lower** than Tesla's WLTP-rated range.
+This comparison is approximate because the driving cycles, test conditions
+and model assumptions differ. The gap cannot be attributed to the cycle
+alone, and the comparison does not validate the model's accuracy.
+
+A WLTP speed trace could provide a closer comparison, but it would not
+reproduce the full WLTP test procedure.
 
 ## 10. Project Structure
 
