@@ -84,7 +84,7 @@ Using a WLTP speed trace could provide a closer comparison, but a speed trace al
 ## 10. Project Structure
 
 ```text
-Project folder/
+Battery energy and range/
 ├── README.md
 ├── main.py
 ├── vehicle_parameters.py
@@ -94,8 +94,11 @@ Project folder/
 │   ├── grade_force.py
 │   └── inertial_force.py
 └── drive_cycle/
-    └── data/
-        └── HWFET.txt
+│   ├── aerodynamic_drag.py
+│   ├── grade_force.py
+│    └── data/
+│      └── HWFET.txt
+├──results
 ```
 
 ## 11. Execution
